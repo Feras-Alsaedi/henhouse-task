@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --ink: #0f1c1a;
+  --ink-soft: #1a2e2a;
+  --mist: #f3f0e8;
+  --paper: #faf8f3;
+  --line: #d9d2c3;
+  --teal: #0d9488;
+  --teal-deep: #0f766e;
+  --coral: #e07a5f;
+  --amber: #c9a227;
+  --slate: #5c6b66;
+  --glow-teal: rgba(13, 148, 136, 0.12);
+  --glow-coral: rgba(224, 122, 95, 0.08);
+}
+
+.dark {
+  color-scheme: dark;
+  --ink: #f3eee4;
+  --ink-soft: #ddd6c8;
+  --mist: #14221f;
+  --paper: #0b1412;
+  --line: #2a3c38;
+  --teal: #2dd4bf;
+  --teal-deep: #5eead4;
+  --coral: #f0a38d;
+  --amber: #e4c15a;
+  --slate: #9aaca6;
+  --glow-teal: rgba(45, 212, 191, 0.14);
+  --glow-coral: rgba(240, 163, 141, 0.1);
+}
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-mist: var(--mist);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-coral: var(--coral);
+  --color-amber: var(--amber);
+  --color-slate: var(--slate);
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-paper text-ink font-sans transition-colors duration-200;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% -10%, var(--glow-teal), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 0%, var(--glow-coral), transparent);
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  input,
+  select,
+  textarea {
+    color-scheme: inherit;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
